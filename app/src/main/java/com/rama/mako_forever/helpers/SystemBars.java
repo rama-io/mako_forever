@@ -68,6 +68,8 @@ public final class SystemBars {
 
     @SuppressWarnings("deprecation")
     public static void applyInsets(final View root) {
+        if (Build.VERSION.SDK_INT < 21) return;
+
         final int padLeft = root.getPaddingLeft();
         final int padTop = root.getPaddingTop();
         final int padRight = root.getPaddingRight();

@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId "com.rama.${app_name}_forever"
-        minSdk 1
+        minSdk 9
         targetSdk 37
         versionCode 1
         versionName "${current_year}.${versionCode}"

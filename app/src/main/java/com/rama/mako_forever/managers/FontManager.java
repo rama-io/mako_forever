@@ -2,6 +2,7 @@ package com.rama.mako_forever.managers;
 
 import android.content.Context;
 import android.graphics.Typeface;
+import android.os.Build;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -41,10 +42,10 @@ public class FontManager {
 
     public static String sanitizeForFont(String text) {
         if (text == null) return null;
-        return sanitize(text);
+        return sanitize(text, Build.VERSION.SDK_INT >= 9);
     }
 
-    static String sanitize(String text) {
+    static String sanitize(String text, boolean canDecompose) {
         StringBuilder mapped = new StringBuilder(text.length());
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
@@ -56,7 +57,9 @@ public class FontManager {
             }
         }
         String withoutMarks = mapped.toString();
-        withoutMarks = Normalizer.normalize(withoutMarks, Normalizer.Form.NFD).replaceAll("\\p{InCombiningDiacriticalMarks}+", "");
+        if (canDecompose) {
+            withoutMarks = Normalizer.normalize(withoutMarks, Normalizer.Form.NFD).replaceAll("\\p{InCombiningDiacriticalMarks}+", "");
+        }
         StringBuilder result = new StringBuilder(withoutMarks.length());
         for (int i = 0; i < withoutMarks.length(); i++) {
             char c = withoutMarks.charAt(i);

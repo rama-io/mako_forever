@@ -9,6 +9,7 @@ import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.GestureDetector;
+import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.AdapterView;
@@ -68,7 +69,10 @@ public class Main extends BaseActivity implements AppListAdapter.Listener {
         appList = findViewById(R.id.app_list);
         lockArea = findViewById(R.id.lock_area);
         lockIcon = findViewById(R.id.lock_icon);
-        lockArea.setOnClickListener(Haptics.onClick(v -> togglePrivateSpace()));
+        lockArea.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+            togglePrivateSpace();
+        });
         clockManager = new ClockManager(findViewById(R.id.time), findViewById(R.id.date));
         batteryStatusManager = new BatteryStatusManager(this, findViewById(R.id.battery));
         groupManager = new GroupManager(this);
@@ -77,10 +81,11 @@ public class Main extends BaseActivity implements AppListAdapter.Listener {
         adapter.setListener(this);
         appList.setAdapter(adapter);
         appList.setOnItemClickListener((parent, view, position, id) -> adapter.performRowAction(position));
-        findViewById(R.id.home_header).setOnLongClickListener(Haptics.onLongClick(v -> {
+        findViewById(R.id.home_header).setOnLongClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
             onOpenSettingsRequested();
             return true;
-        }));
+        });
         final GestureDetector emptySpaceDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
             @Override
             public void onLongPress(MotionEvent event) {

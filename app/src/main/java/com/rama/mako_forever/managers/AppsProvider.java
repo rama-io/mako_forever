@@ -90,7 +90,7 @@ public class AppsProvider {
 
     public AppsProvider(Context context) {
         this.context = context.getApplicationContext();
-        this.profileApps = new ProfileApps(this.context);
+        this.profileApps = Build.VERSION.SDK_INT >= 21 ? new ProfileApps(this.context) : null;
     }
 
     public long getAppSizeBytes(AppEntry app) {
@@ -106,7 +106,7 @@ public class AppsProvider {
             if (info.sourceDir != null) {
                 size += new File(info.sourceDir).length();
             }
-            if (info.splitSourceDirs != null) {
+            if (Build.VERSION.SDK_INT >= 21 && info.splitSourceDirs != null) {
                 for (int i = 0; i < info.splitSourceDirs.length; i++) {
                     String split = info.splitSourceDirs[i];
                     if (split != null) {
@@ -143,7 +143,9 @@ public class AppsProvider {
             entry.unavailable = unavailable;
             apps.add(entry);
         }
-        apps.addAll(profileApps.getApps());
+        if (profileApps != null) {
+            apps.addAll(profileApps.getApps());
+        }
         apps = dedupe(apps);
         sort(apps);
         return apps;
@@ -236,14 +238,14 @@ public class AppsProvider {
     }
 
     public boolean hasPrivateSpace() {
-        return profileApps.hasPrivateSpace();
+        return profileApps != null && profileApps.hasPrivateSpace();
     }
 
     public boolean isPrivateSpaceLocked() {
-        return profileApps.isPrivateSpaceLocked();
+        return profileApps != null && profileApps.isPrivateSpaceLocked();
     }
 
     public boolean setPrivateSpaceLocked(boolean locked) {
-        return profileApps.setPrivateSpaceLocked(locked);
+        return profileApps != null && profileApps.setPrivateSpaceLocked(locked);
     }
 }
