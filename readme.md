@@ -1,4 +1,4 @@
-# Mako Zero
+# Mako Forever
 
 **Launcher that gets out of the way.**
 
@@ -36,12 +36,12 @@ Designed to support Android API 5 (Android 2.0) through the latest Android versi
 ## Installation
 
 <p>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/rama-io/mako_zero">
-    <img src="https://rama-io.github.io/img/obtainium.svg" alt="Get Mako Zero From Obtainium">
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/rama-io/mako_forever">
+    <img src="https://rama-io.github.io/img/obtainium.svg" alt="Get Mako Forever From Obtainium">
   </a>
   &nbsp;
-  <a href="https://github.com/rama-io/mako_zero/releases/latest">
-    <img src="https://rama-io.github.io/img/github.svg" alt="Get Mako Zero From GitHub">
+  <a href="https://github.com/rama-io/mako_forever/releases/latest">
+    <img src="https://rama-io.github.io/img/github.svg" alt="Get Mako Forever From GitHub">
   </a>
 </p>
 

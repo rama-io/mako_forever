@@ -4,14 +4,14 @@ def current_year = 2026
 def app_name = "mako"
 
 android {
-    namespace "com.rama.${app_name}_zero"
+    namespace "com.rama.${app_name}_forever"
     compileSdk 37
 
     defaultConfig {
-        applicationId "com.rama.${app_name}_zero"
-        minSdk 21
+        applicationId "com.rama.${app_name}_forever"
+        minSdk 1
         targetSdk 37
-        versionCode 9
+        versionCode 1
         versionName "${current_year}.${versionCode}"
 
         resConfigs "en"
@@ -60,7 +60,7 @@ androidComponents {
         variant.outputs.each { output ->
             output.outputFileName.set(
                     output.versionName.map { name ->
-                        "${app_name}_zero_${name}.apk"
+                        "${app_name}_forever_${name}.apk"
                     }
             )
         }

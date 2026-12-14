@@ -9,7 +9,7 @@
 
     <View style="@style/SeparatorListVertical" />
 
-    <com.rama.mako_zero.widgets.WdTextbox
+    <com.rama.mako_forever.widgets.WdTextbox
         android:id="@+id/new_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

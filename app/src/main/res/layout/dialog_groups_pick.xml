@@ -13,7 +13,7 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <com.rama.mako_zero.widgets.WdRadioGroup
+        <com.rama.mako_forever.widgets.WdRadioGroup
             android:id="@+id/groups"
             style="@style/VerticalList_BG2" />
     </ScrollView>
